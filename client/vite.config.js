@@ -7,6 +7,11 @@ import tailwindcss from '@tailwindcss/vite'
 export default defineConfig({
   server: {
     port: 5175,
+    // Vite answers CORS preflights itself by default, which swallows the
+    // service's Access-Control-Allow-Credentials header and quietly breaks the
+    // hub's cross-origin session check. Off, so the proxy passes them through —
+    // nginx forwards them untouched in production.
+    cors: false,
     proxy: { '/auth': 'http://localhost:5002' },
   },
   plugins: [react(), tailwindcss()],

@@ -1,0 +1,31 @@
+services:
+
+  auth-server:
+    build: ./server
+    container_name: auth-server
+    env_file:
+      - "./server/.env"
+    # These override anything of the same name in .env, so that file can stay on
+    # its dev values and never be edited when deploying.
+    environment:
+      COOKIE_DOMAIN: ".frangiclave.com"
+      ALLOWED_ORIGINS: "https://frangiclave.com,https://tasks.frangiclave.com"
+      NODE_ENV: "production"
+    restart: unless-stopped
+    networks:
+      - web
+
+  auth-client:
+    build: ./client
+    container_name: auth-client
+    ports:
+      - "8081:80"
+    depends_on:
+      - auth-server
+    restart: unless-stopped
+    networks:
+      - web
+
+networks:
+  web:
+    external: true
