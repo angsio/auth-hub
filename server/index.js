@@ -10,7 +10,7 @@ const app = express()
 const PORT = process.env.PORT || 5002
 
 // Cookies only travel cross-origin when the server names the exact origins it
-// trusts and allows credentials — a wildcard is refused by browsers here. This
+// trusts and allows credentials, a wildcard is refused by browsers here. This
 // is also what stops any other website calling this API as your logged-in user.
 const ORIGINS = (process.env.ALLOWED_ORIGINS ?? '').split(',').map(origin => origin.trim()).filter(Boolean)
 

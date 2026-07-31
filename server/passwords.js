@@ -11,7 +11,7 @@ const SALT_BYTES = 16
   of the database does not hand anyone their account.
 
   In:  password  string
-  Out: Promise<string>, "salt:hash" — the salt is random per user and stored
+  Out: Promise<string>, "salt:hash", the salt is random per user and stored
        alongside, so two people with the same password get different hashes.
 
   scrypt is deliberately slow, which is what makes guessing at scale expensive.

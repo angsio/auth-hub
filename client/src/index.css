@@ -5,18 +5,18 @@
   like a different website. Keep these three files in step.
 */
 @theme {
-  /* Backgrounds — deep indigo, lifted off pure black so it reads as blue. */
+  /* Backgrounds: deep indigo, lifted off pure black so it reads as blue. */
   --color-void: #0b0f1e;
   --color-obsidian: #151a2e;
   --color-crypt: #1e2540;
   --color-border: #333a60;
 
-  /* Text — moonlight on old glass, from bright to faded. */
+  /* Text: moonlight on old glass, from bright to faded. */
   --color-parchment: #edf0fa;
   --color-parchment-dim: #b3bcdc;
   --color-ash: #767fa6;
 
-  /* Accents — the glow of the Glory. Azure leads; violet and teal support. */
+  /* Accents: the glow of the Glory. Azure leads; violet and teal support. */
   --color-accent: #8bacff;
   --color-accent-bright: #b8d0ff;
   --color-accent-violet: #ac8ce0;

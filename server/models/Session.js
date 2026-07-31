@@ -2,7 +2,7 @@ import mongoose from 'mongoose'
 
 /*
   One active login. The browser holds only `_id`; everything else lives here,
-  which is what makes a logout instant — delete the row and the ticket is dead.
+  which is what makes a logout instant, delete the row and the ticket is dead.
 
     _id       the random string in the cookie (not a Mongo ObjectId)
     user      who it belongs to

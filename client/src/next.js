@@ -10,7 +10,7 @@ const DOMAIN = 'frangiclave.com'
 
   This check is the whole point of the file. Without it, a link like
   /login?next=https://evil.example would send someone who has just typed their
-  password onto a page an attacker controls — an "open redirect", and a very
+  password onto a page an attacker controls. That is an "open redirect", and a very
   common way real login pages get abused. Only https on frangiclave.com or one
   of its subdomains is allowed through.
 */
@@ -27,7 +27,7 @@ export const nextDestination = (search) => {
         const ours = url.hostname === DOMAIN || url.hostname.endsWith(`.${DOMAIN}`)
         if (url.protocol === 'https:' && ours) return url.href
     } catch {
-        // Not a URL at all — fall through.
+        // Not a URL at all, so fall through.
     }
 
     return HOME

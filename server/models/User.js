@@ -3,7 +3,7 @@ import mongoose from 'mongoose'
 /*
   One account, shared by every app on the domain.
 
-    email      lowercased and unique — the identity
+    email      lowercased and unique, the identity
     password   the "salt:hash" from passwords.js, never the password itself
     apps       which subdomains this account may use. Empty means all of them,
                so today nobody is locked out; fill it in to restrict an account

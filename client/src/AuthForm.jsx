@@ -1,5 +1,7 @@
 import { useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
+import { faEye, faEyeSlash } from '@fortawesome/free-solid-svg-icons'
 
 import { signup, login } from './api'
 import { nextDestination, destinationName } from './next'
@@ -8,7 +10,7 @@ const styles = {
     card:      'border border-border rounded-lg bg-obsidian/70 backdrop-blur-md',
     brand:     'font-display text-2xl tracking-wide text-parchment',
     star:      'text-accent',
-    heading:   'font-display text-xl text-parchment',
+    heading:   'font-display text-parchment',
     sub:       'text-sm text-ash',
     label:     'font-display text-sm text-parchment-dim',
     input:     'bg-void border border-border rounded-md text-parchment transition-colors focus:border-accent focus:outline-none',
@@ -16,11 +18,13 @@ const styles = {
     error:     'border border-danger/40 bg-danger/10 rounded-md text-sm text-danger',
     swapText:  'text-sm text-ash',
     swapLink:  'text-accent transition-colors hover:text-accent-bright',
+    reveal:    'text-ash transition-colors hover:text-parchment-dim',
+    revealOn:  'text-accent transition-colors',
 }
 
 const COPY = {
     login: {
-        heading: 'Welcome back',
+        heading: 'Welcome Back',
         action: 'Log in',
         swapText: 'No account yet?',
         swapLabel: 'Create one',
@@ -28,7 +32,7 @@ const COPY = {
         submit: login,
     },
     signup: {
-        heading: 'Create an account',
+        heading: 'Create Account',
         action: 'Sign up',
         swapText: 'Already have an account?',
         swapLabel: 'Log in',
@@ -45,11 +49,12 @@ const COPY = {
        wherever ?next asked for (validated in next.js).
 
   One component for both modes because they differ only in wording and which
-  endpoint they call — the fields, the validation and the redirect are identical.
+  endpoint they call. The fields, the validation and the redirect are identical.
 */
 export const AuthForm = ({ mode }) => {
     const [email, setEmail] = useState('')
     const [password, setPassword] = useState('')
+    const [shown, setShown] = useState(false)
     const [error, setError] = useState(null)
     const [busy, setBusy] = useState(false)
 
@@ -102,15 +107,27 @@ export const AuthForm = ({ mode }) => {
 
                     <label className="w-full flex flex-col gap-1">
                         <span className={styles.label}>Password</span>
-                        <input
-                            type="password"
-                            value={password}
-                            onChange={event => setPassword(event.target.value)}
-                            required
-                            minLength={mode === 'signup' ? 10 : undefined}
-                            autoComplete={mode === 'signup' ? 'new-password' : 'current-password'}
-                            className={`w-full px-3 py-2 ${styles.input}`}
-                        />
+                        <div className={`w-full flex items-center px-3 gap-2 ${styles.input}`}>
+                            <input
+                                type={shown ? 'text' : 'password'}
+                                value={password}
+                                onChange={event => setPassword(event.target.value)}
+                                required
+                                minLength={mode === 'signup' ? 10 : undefined}
+                                autoComplete={mode === 'signup' ? 'new-password' : 'current-password'}
+                                className="w-full flex-1 min-w-0 py-2 bg-transparent focus:outline-none"
+                            />
+                            <button
+                                type="button"
+                                onClick={() => setShown(seen => !seen)}
+                                title={shown ? 'Hide password' : 'Show password'}
+                                aria-label={shown ? 'Hide password' : 'Show password'}
+                                aria-pressed={shown}
+                                className={`shrink-0 ${shown ? styles.revealOn : styles.reveal}`}
+                            >
+                                <FontAwesomeIcon icon={shown ? faEye : faEyeSlash} />
+                            </button>
+                        </div>
                         {mode === 'signup' && (
                             <span className={styles.sub}>At least 10 characters.</span>
                         )}

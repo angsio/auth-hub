@@ -39,7 +39,7 @@ const readCookie = (header, name) => {
        user  the User document logging in
   Out: Promise<void>
 
-  The id is 32 random bytes — long enough that guessing one is hopeless, and it
+  The id is 32 random bytes, long enough that guessing one is hopeless, and it
   carries no information about the user by itself.
 */
 export const startSession = async (res, user) => {
