@@ -10,6 +10,7 @@
   neither stores nor sends the session cookie, and you get a successful login
   that somehow leaves you logged out.
 */
+
 const post = async (path, body) => {
     const response = await fetch(path, {
         method: 'POST',

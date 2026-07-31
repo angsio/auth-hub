@@ -7,7 +7,7 @@ import { startSession, currentUser, endSession } from '../sessions.js'
 
 const router = express.Router()
 
-const MIN_PASSWORD = 10
+const MIN_PASSWORD = 8
 
 // Deliberately vague: saying "no such email" vs "wrong password" tells a
 // stranger which addresses are registered here.
