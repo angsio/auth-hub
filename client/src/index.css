@@ -1,0 +1,74 @@
+@import 'tailwindcss';
+
+/*
+  The same tokens as the hub and the task app, so an account page never looks
+  like a different website. Keep these three files in step.
+*/
+@theme {
+  /* Backgrounds — deep indigo, lifted off pure black so it reads as blue. */
+  --color-void: #0b0f1e;
+  --color-obsidian: #151a2e;
+  --color-crypt: #1e2540;
+  --color-border: #333a60;
+
+  /* Text — moonlight on old glass, from bright to faded. */
+  --color-parchment: #edf0fa;
+  --color-parchment-dim: #b3bcdc;
+  --color-ash: #767fa6;
+
+  /* Accents — the glow of the Glory. Azure leads; violet and teal support. */
+  --color-accent: #8bacff;
+  --color-accent-bright: #b8d0ff;
+  --color-accent-violet: #ac8ce0;
+  --color-accent-teal: #58acc4;
+  --color-danger: #f6849b;
+
+  --font-display: 'Philosopher', 'Iowan Old Style', 'Palatino Linotype',
+    Palatino, 'Book Antiqua', 'Hoefler Text', Georgia, serif;
+  --font-body: 'Philosopher', 'Iowan Old Style', 'Palatino Linotype', Palatino,
+    Georgia, serif;
+}
+
+:root {
+  color-scheme: dark;
+}
+
+body {
+  margin: 0;
+  min-height: 100svh;
+  background-color: var(--color-void);
+  color: var(--color-parchment);
+  font-family: var(--font-body);
+  font-size: 18px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+
+  background-image:
+    radial-gradient(
+      ellipse 90% 60% at 50% -10%,
+      rgba(139, 172, 255, 0.2),
+      transparent 60%
+    ),
+    radial-gradient(
+      ellipse 65% 55% at 12% 15%,
+      rgba(172, 140, 224, 0.15),
+      transparent 60%
+    ),
+    radial-gradient(
+      ellipse 70% 60% at 88% 95%,
+      rgba(88, 172, 196, 0.13),
+      transparent 60%
+    );
+  background-attachment: fixed;
+}
+
+::selection {
+  background: rgba(139, 172, 255, 0.32);
+  color: var(--color-parchment);
+}
+
+::placeholder {
+  color: var(--color-ash);
+}
