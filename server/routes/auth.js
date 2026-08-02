@@ -4,6 +4,7 @@ import { User } from '../models/index.js'
 import { ApiError } from '../errors.js'
 import { hashPassword, verifyPassword } from '../passwords.js'
 import { startSession, currentUser, endSession } from '../sessions.js'
+import { loginLimiter, signupLimiter } from '../rateLimits.js'
 
 const router = express.Router()
 
@@ -14,7 +15,7 @@ const MIN_PASSWORD = 8
 const BAD_LOGIN = 'That email or password is not right.'
 
 // POST { email, password } -> { user }, and sets the session cookie
-router.post('/signup', async (req, res) => {
+router.post('/signup', signupLimiter, async (req, res) => {
     const { email, password } = req.body
 
     if (!email?.trim()) throw new ApiError(400, 'An email is required.')
@@ -29,7 +30,7 @@ router.post('/signup', async (req, res) => {
 })
 
 // POST { email, password } -> { user }, and sets the session cookie
-router.post('/login', async (req, res) => {
+router.post('/login', loginLimiter, async (req, res) => {
     const { email, password } = req.body
 
     // password is select:false on the schema, so ask for it explicitly.
