@@ -113,7 +113,7 @@ export const AuthForm = ({ mode }) => {
                                 value={password}
                                 onChange={event => setPassword(event.target.value)}
                                 required
-                                minLength={mode === 'signup' ? 10 : undefined}
+                                minLength={mode === 'signup' ? 8 : undefined}
                                 autoComplete={mode === 'signup' ? 'new-password' : 'current-password'}
                                 className="w-full flex-1 min-w-0 py-2 bg-transparent focus:outline-none"
                             />
@@ -129,7 +129,7 @@ export const AuthForm = ({ mode }) => {
                             </button>
                         </div>
                         {mode === 'signup' && (
-                            <span className={styles.sub}>At least 10 characters.</span>
+                            <span className={styles.sub}>At least 8 characters.</span>
                         )}
                     </label>
 
