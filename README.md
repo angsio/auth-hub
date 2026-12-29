@@ -3,11 +3,6 @@
 One account for every app on frangiclave.com. Sign in once and every subdomain
 knows who you are, without any of them handling a password.
 
-<!--
-  Screenshot goes here. The sign-in form is the whole UI, so one capture does it:
-      ![Sign in](docs/signin.png)
--->
-
 Live at [auth.frangiclave.com](https://auth.frangiclave.com). It is the service
 [task-app](https://github.com/angsio/task-app) and the
 [hub](https://github.com/angsio/hub) both ask about their visitors.

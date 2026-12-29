@@ -41,16 +41,7 @@ const COPY = {
     },
 }
 
-/*
-  The account form, in both of its modes.
-
-  In:  mode  'login' | 'signup'
-  Out: the page. On success it leaves this app entirely, sending the browser to
-       wherever ?next asked for (validated in next.js).
-
-  One component for both modes because they differ only in wording and which
-  endpoint they call. The fields, the validation and the redirect are identical.
-*/
+// Shared login/signup form; redirects to validated ?next destination on success.
 export const AuthForm = ({ mode }) => {
     const [email, setEmail] = useState('')
     const [password, setPassword] = useState('')
@@ -71,8 +62,6 @@ export const AuthForm = ({ mode }) => {
 
         try {
             await copy.submit(email, password)
-            // A full page load, not a router navigation: the destination is a
-            // different app on a different subdomain.
             window.location.href = destination
         } catch (failure) {
             setError(failure.message)

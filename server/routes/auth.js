@@ -10,8 +10,6 @@ const router = express.Router()
 
 const MIN_PASSWORD = 8
 
-// Deliberately vague: saying "no such email" vs "wrong password" tells a
-// stranger which addresses are registered here.
 const BAD_LOGIN = 'That email or password is not right.'
 
 // POST { email, password } -> { user }, and sets the session cookie
@@ -33,7 +31,6 @@ router.post('/signup', signupLimiter, async (req, res) => {
 router.post('/login', loginLimiter, async (req, res) => {
     const { email, password } = req.body
 
-    // password is select:false on the schema, so ask for it explicitly.
     const user = await User.findOne({ email: email?.toLowerCase().trim() }).select('+password')
     if (!user) throw new ApiError(401, BAD_LOGIN)
 

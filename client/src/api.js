@@ -1,16 +1,4 @@
-/*
-  Talk to the auth service.
-
-  In:  path  '/auth/login' | '/auth/signup'
-       body  { email, password }
-  Out: Promise<{ user }>. Throws Error(message) with the server's own wording,
-       which is already written to be shown to a person.
-
-  `credentials: 'include'` is the line that matters: without it the browser
-  neither stores nor sends the session cookie, and you get a successful login
-  that somehow leaves you logged out.
-*/
-
+// (path: string, body: object) -> Promise<{ user }>
 const post = async (path, body) => {
     const response = await fetch(path, {
         method: 'POST',

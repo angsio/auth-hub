@@ -5,8 +5,6 @@ services:
     container_name: auth-server
     env_file:
       - "./server/.env"
-    # These override anything of the same name in .env, so that file can stay on
-    # its dev values and never be edited when deploying.
     environment:
       COOKIE_DOMAIN: ".frangiclave.com"
       ALLOWED_ORIGINS: "https://frangiclave.com,https://tasks.frangiclave.com"

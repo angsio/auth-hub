@@ -1,28 +1,6 @@
 import { rateLimit, ipKeyGenerator, MINUTE, HOUR } from 'express-rate-limit'
 
-/*
-  Limits on the credential endpoints.
-
-  Only /login and /signup are limited here, deliberately. /auth/me is called by
-  every other app on the domain, server to server, once per request they handle.
-  Those calls all arrive from one container on the internal network, so they
-  would share a single counter and trip it immediately. Guarding /me would take
-  the whole domain offline under normal use.
-*/
-
-/*
-  (req) -> string, who to count this request against.
-
-  Public traffic arrives through a Cloudflare tunnel, and Cloudflare sets
-  CF-Connecting-IP to the real visitor, overwriting any copy the caller tried to
-  send themselves. That makes it the one address here worth trusting. In
-  development there is no tunnel and the header is absent, so fall back to the
-  socket address, which trust proxy has already resolved.
-
-  ipKeyGenerator groups IPv6 addresses by subnet. A single IPv6 user is often
-  handed a range large enough to give every request a fresh address, which would
-  walk straight around any per-address limit.
-*/
+// (req) -> string, rate-limit key from Cloudflare client IP or req.ip
 const byIp = (req) => ipKeyGenerator(req.headers['cf-connecting-ip'] || req.ip)
 
 const shared = {
