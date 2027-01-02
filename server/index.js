@@ -30,9 +30,18 @@ const connectDatabase = async () => {
 
 connectDatabase()
 
-const health = (_req, res) => {
-    const connected = mongoose.connection.readyState === 1
-    res.status(connected ? 200 : 503).json({ ok: connected, db: connected ? 'connected' : 'disconnected' })
+const health = async (_req, res) => {
+    if (mongoose.connection.readyState !== 1) {
+        return res.status(503).json({ ok: false, db: 'disconnected', uptimeSec: Math.floor(process.uptime()) })
+    }
+
+    const started = Date.now()
+    try {
+        await mongoose.connection.db.admin().ping()
+        res.status(200).json({ ok: true, db: 'connected', dbMs: Date.now() - started, uptimeSec: Math.floor(process.uptime()) })
+    } catch {
+        res.status(503).json({ ok: false, db: 'unreachable', uptimeSec: Math.floor(process.uptime()) })
+    }
 }
 
 app.get('/health', health)

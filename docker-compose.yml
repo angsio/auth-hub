@@ -10,6 +10,11 @@ services:
       ALLOWED_ORIGINS: "https://frangiclave.com,https://tasks.frangiclave.com"
       NODE_ENV: "production"
     restart: unless-stopped
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
     networks:
       - web
 
@@ -21,6 +26,11 @@ services:
     depends_on:
       - auth-server
     restart: unless-stopped
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
     networks:
       - web
 
